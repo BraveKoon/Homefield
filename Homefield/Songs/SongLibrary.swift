@@ -223,7 +223,16 @@ final class SongLibrary {
         defer { isRefreshingRosters = false }
 
         let provider = NaverSportsProvider()
-        let collected = await RosterCollector(provider: provider).collect()
+        var collected = await RosterCollector(provider: provider).collect()
+        // 비시즌에는 최근 열흘 안에 경기가 없다. 저장해 둔 명단이 있으면 그대로 쓰고 오류로 보이지 않게 한다.
+        if collected.isEmpty, !rosters.isEmpty {
+            rosterError = nil
+            return
+        }
+        // 저장해 둔 명단이 없는데 최근 경기도 없으면(비시즌에 처음 설치) 마지막 경기 엔트리를 더 멀리서 찾는다.
+        if collected.isEmpty {
+            collected = await RosterCollector(provider: provider, lookbackDays: 150).collect()
+        }
         guard !collected.isEmpty else {
             rosterError = "1군 명단을 받지 못했습니다. 네트워크를 확인해 주세요."
             return
