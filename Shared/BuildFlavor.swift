@@ -32,3 +32,13 @@ enum BuildFlavor {
         return UserDefaults(suiteName: "com.bravekoon.homefield.demo") ?? .standard
     }
 }
+
+/// 설정 화면에 보여 줄 앱 버전. 예: "1.5.3 (47)"
+enum AppVersion {
+    static var text: String {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        return "\(version) (\(build))"
+    }
+}

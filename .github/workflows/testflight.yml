@@ -117,7 +117,7 @@ jobs:
           extra=()
           if [ "$DEMO_BUILD" = "true" ]; then
             echo "데모 빌드로 만듭니다"
-            extra+=('SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) DEMO_BUILD')
+            extra+=('SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) DEMO_BUILD' 'APP_DISPLAY_NAME=홈구장 DEMO')
           fi
           xcodebuild archive \
             -project Homefield.xcodeproj \
@@ -202,7 +202,7 @@ jobs:
             rm -rf "$RUNNER_TEMP/Homefield.xcarchive"
             extra=()
             if [ "$DEMO_BUILD" = "true" ]; then
-              extra+=('SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) DEMO_BUILD')
+              extra+=('SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) DEMO_BUILD' 'APP_DISPLAY_NAME=홈구장 DEMO')
             fi
             xcodebuild archive \
               -project Homefield.xcodeproj \
