@@ -10,6 +10,8 @@ settings:
   base:
     MARKETING_VERSION: "1.5.3"
     CURRENT_PROJECT_VERSION: "1"
+    # 홈 화면에 보이는 이름. 데모 빌드는 TestFlight 워크플로가 "홈구장 DEMO" 로 덮어쓴다
+    APP_DISPLAY_NAME: 홈구장
     # 기기에서 바로 실행할 때 서명 팀. CI는 APPLE_TEAM_ID 시크릿으로 덮어쓴다
     DEVELOPMENT_TEAM: WK337QZLS3
 
@@ -39,7 +41,7 @@ targets:
     info:
       path: Homefield/Info.plist
       properties:
-        CFBundleDisplayName: 홈구장
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
         CFBundleDevelopmentRegion: ko
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -78,7 +80,7 @@ targets:
     info:
       path: HomefieldWidgets/Info.plist
       properties:
-        CFBundleDisplayName: 홈구장
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:

@@ -116,6 +116,23 @@ struct SettingsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+
+                Section {
+                    LabeledContent("버전") {
+                        HStack(spacing: 8) {
+                            Text(AppVersion.text)
+                            // 데모 빌드는 한눈에 구별되게 표시한다
+                            if BuildFlavor.isDemo {
+                                Text("DEMO")
+                                    .font(.caption.weight(.bold))
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 2)
+                                    .background(Capsule().fill(Color.orange))
+                                    .foregroundStyle(.white)
+                            }
+                        }
+                    }
+                }
             }
             .themedBackground()
             .modifier(AccountDialogs())
