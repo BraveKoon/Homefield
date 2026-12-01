@@ -223,7 +223,7 @@ private struct WalletHeader: View {
                             .font(.caption2.weight(.bold))
                     }
                 }
-                Label("라인업 선수가 안타·홈런·도루·삼진을 하면 포인트", systemImage: "star.fill")
+                Label("라인업 선수가 안타·홈런·도루·탈삼진을 하면 포인트", systemImage: "star.fill")
                     .font(.caption2.weight(.bold))
             }
             .foregroundStyle(.white.opacity(0.9))
